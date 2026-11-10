@@ -3,7 +3,8 @@
 ## Comandos
 
 ```bash
-npm run dev       # servidor local em http://localhost:5173
+npm run dev       # servidor local em http://localhost:5173 (repassa /api para a porta 3000)
+npm run dev:api   # funções da Vercel (api/) na porta 3000 via `vercel dev`; lê DATABASE_URL do .env
 npm run build     # gera dist/ para produção
 npm run preview   # serve o dist/ localmente
 ```
@@ -14,22 +15,35 @@ Deploy: automático via Vercel ao fazer push para `main`.
 
 React 18 + Vite + TypeScript. Projeto "treino": um site com uma página por aluno.
 Roteamento simples por `window.location.pathname` em `App.tsx` (`/` = Karla, `/vinicius` = Vinicius);
-`vercel.json` reescreve todas as rotas para `index.html`.
+`vercel.json` reescreve todas as rotas (exceto `/api/`) para `index.html`.
+
+Registro de cargas: cada página mostra o treino do dia (seletor A–F + Todos), carga −/+ por exercício
+e botão "Feito", que grava a sessão no Neon (projeto `vinnai`, banco `treino`, role `treino_app`).
+`DATABASE_URL` fica no `.env` local (repo público, nunca commitar) e na Vercel (Production + Preview).
+Design: `claudedocs/04 - 2026-11-10-registro-cargas-design.md`. DDL: `db/schema.sql`.
 
 ```
+api/                          # Vercel Functions: estado.ts (GET), sessao.ts (POST), _db, _validar
+db/schema.sql                 # tabelas sessoes e cargas
 src/
-  data/types.ts               # interfaces Exercicio e Treino (compartilhadas)
+  data/types.ts               # Exercicio, Treino, Aluno, EstadoAluno, SessaoPayload
   data/karla/treinos.ts       # treinos da Karla
   data/karla/gifs.ts          # catálogo de GIFs
   data/vinicius/treinos.ts    # treinos do Vinicius (vazio por enquanto)
   pages/Karla.tsx             # header, legenda, cards e rodapé da Karla
   pages/Vinicius.tsx          # página do Vinicius
-  components/TreinoCard.tsx   # tabela de exercícios de um treino
+  components/PaginaTreino.tsx # seletor + card do treino + Feito (comum às páginas)
+  components/TreinoCard.tsx   # card de um treino (lista de ExercicioItem)
+  components/ExercicioItem.tsx, CargaControle.tsx, SeletorTreino.tsx, BotaoFeito.tsx
+  hooks/useTreinoDoDia.ts     # estado remoto + rascunho local + seleção + envio
+  lib/                        # api, rascunho (localStorage), carga, proximoTreino
   App.tsx                     # menu Karla | Vinicius + escolha da página
   main.tsx, index.css
 ```
 
-Novo aluno: criar `src/data/<nome>/treinos.ts`, `src/pages/<Nome>.tsx` e adicionar em `paginas` no `App.tsx`.
+Novo aluno: criar `src/data/<nome>/treinos.ts`, `src/pages/<Nome>.tsx` (usando `<PaginaTreino aluno=... />`),
+adicionar em `paginas` no `App.tsx` e incluir o nome no tipo `Aluno`, em `ALUNOS` (`api/_validar.ts`) e no CHECK de `db/schema.sql`.
+Renomear exercício quebra o histórico (o nome é a chave): rodar `UPDATE cargas SET exercicio = ...` no Neon.
 
 ### Estrutura de dados (`types.ts`)
 

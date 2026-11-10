@@ -105,7 +105,7 @@ body {
 /* TREINO CARD */
 .treino-card {
   border-radius: 12px;
-  overflow: hidden;
+  overflow: clip;
   border: 1.5px solid var(--border-dark);
   box-shadow: 0 2px 10px rgba(10,40,24,0.1);
 }
@@ -124,6 +124,7 @@ body {
   min-width: 24px;
 }
 .card-title-main {
+  font-weight: 400;
   font-family: 'Bebas Neue', sans-serif;
   font-size: 19px;
   color: #fff;
@@ -138,86 +139,176 @@ body {
   margin-top: 1px;
 }
 
-/* TABLE */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* SELETOR DE TREINO (fica fixo no topo ao rolar) */
+.ancora-seletor { scroll-margin-top: 0; }
+.seletor {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--green-deep);
+  border-bottom: 1px solid rgba(184,232,50,0.18);
+}
+.seletor-trilho {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seletor-trilho::-webkit-scrollbar { display: none; }
+.seletor-op {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+  line-height: 1;
+  cursor: pointer;
+}
+.seletor-todos { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0; margin-left: auto; }
+.seletor-op[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--green-deep); }
+.seletor-hoje {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.seletor-op[aria-pressed="true"] .seletor-hoje { background: var(--green-deep); }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 760px;
-}
+/* FAIXAS DE AVISO */
+.faixa { border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.4; }
+.faixa-ok { background: var(--green-main); color: #fff; font-weight: 600; }
+.faixa-offline { background: var(--bg-alt); color: var(--ink-soft); border: 1px dashed var(--border-dark); }
 
-thead tr { background: var(--green-mid); }
-thead th {
-  padding: 8px 10px;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: rgba(255,255,255,0.9);
-  text-align: center;
-  border: 1px solid #0d3a20;
-  white-space: nowrap;
-}
-thead th:nth-child(2) { text-align: left; }
+.grade { display: flex; flex-direction: column; gap: 22px; }
 
-tbody tr:nth-child(odd)  { background: var(--bg); }
-tbody tr:nth-child(even) { background: var(--bg-alt); }
-tbody tr:hover { background: #dff3e8; }
-
-tbody td {
-  padding: 8px 10px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-mid);
-  text-align: center;
-  border: 1px solid var(--border);
-  vertical-align: top;
+/* EXERCÍCIOS (um card por exercício) */
+.ex-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border);
 }
-tbody td:nth-child(1) {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--green-main);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  white-space: nowrap;
+.ex {
+  background: var(--bg);
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-tbody td:nth-child(2) {
-  text-align: left;
-  font-weight: 600;
-  color: var(--ink);
-  min-width: 160px;
-}
-tbody td:nth-child(4) { white-space: nowrap; }
-tbody td:last-child {
-  text-align: left;
-  font-size: 11.5px;
-  font-style: italic;
-  color: var(--ink-soft);
-  font-weight: 400;
-  min-width: 180px;
-}
-
-/* EXERCISE IMAGE */
+.ex:nth-child(even) { background: #f6f3ed; }
+.ex-topo { display: flex; gap: 12px; align-items: center; }
 .ex-img {
-  width: 130px;
-  height: 90px;
+  flex: 0 0 96px;
+  width: 96px;
+  height: 72px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 8px;
   display: block;
   background: var(--bg-alt);
 }
-thead th.th-img { width: 142px; text-align: center; }
-tbody td.td-img { padding: 6px 8px; text-align: center; vertical-align: middle; }
+.ex-nome h3 { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.ex-musculos { font-size: 12px; font-weight: 600; color: var(--green-main); margin-top: 3px; }
+.ex-pilulas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-pilulas div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.ex-pilulas dt { font-size: 11px; color: var(--ink-soft); }
+.ex-pilulas dd { font-size: 13px; font-weight: 700; color: var(--ink); }
+.ex-tecnica { font-size: 12.5px; line-height: 1.5; font-style: italic; color: var(--ink-soft); }
 
-.prog {
-  display: block;
-  font-size: 10px;
-  color: var(--ink-soft);
-  font-style: italic;
-  font-weight: 400;
-  margin-top: 2px;
-  letter-spacing: 0;
+/* CONTROLE DE CARGA */
+.carga { margin-top: 2px; }
+.carga-linha {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: stretch;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--green-deep);
+  background: #fff;
+}
+.carga-btn {
+  border: 0;
+  background: var(--green-deep);
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.carga-btn:active { background: var(--green-mid); }
+.carga-campo { display: flex; align-items: baseline; justify-content: center; gap: 4px; cursor: text; }
+.carga-campo input {
+  width: 4.2ch;
+  border: 0;
+  background: transparent;
+  text-align: right;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 34px;
+  line-height: 52px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+.carga-campo input::placeholder { color: var(--border-dark); }
+.carga-campo input:focus { outline: none; }
+.carga-linha:focus-within { box-shadow: 0 0 0 3px rgba(46,160,94,0.35); }
+.carga-un { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.carga-dica { font-size: 11.5px; color: var(--ink-soft); margin-top: 5px; text-align: center; }
+
+/* BOTÃO FEITO (fixo no rodapé enquanto o treino está na tela) */
+.feito-barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--green-deep);
+}
+.feito-btn {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--green-deep);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+.feito-btn:disabled { opacity: 0.6; cursor: progress; }
+.feito-erro { color: #ffd7c2; font-size: 12.5px; margin-bottom: 8px; text-align: center; }
+
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (min-width: 641px) {
+  .ex-lista { grid-template-columns: 1fr 1fr; }
+  .ex:nth-child(even) { background: var(--bg); }
+  .ex-img { flex-basis: 120px; width: 120px; height: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* FOOTER */

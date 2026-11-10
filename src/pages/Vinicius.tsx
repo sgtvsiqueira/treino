@@ -1,4 +1,4 @@
-import TreinoCard from '../components/TreinoCard'
+import PaginaTreino from '../components/PaginaTreino'
 import { treinos } from '../data/vinicius/treinos'
 
 export default function Vinicius() {
@@ -31,13 +31,13 @@ export default function Vinicius() {
         <strong>Isolados: mesma carga</strong> nas séries, dentro da faixa; fechou o topo da faixa em todas, suba a carga.
       </div>
 
-      <main className="content">
-        {treinos.length === 0 ? (
+      {treinos.length === 0 ? (
+        <main className="content">
           <p className="empty-state">Treino em montagem. Em breve por aqui.</p>
-        ) : (
-          treinos.map((treino) => <TreinoCard key={treino.id} treino={treino} />)
-        )}
-      </main>
+        </main>
+      ) : (
+        <PaginaTreino aluno="vinicius" treinos={treinos} />
+      )}
 
       <footer>
         Ficha de Treino — <span>Vinicius Siqueira</span> · Bloco 1 de 3 · até o Carnaval

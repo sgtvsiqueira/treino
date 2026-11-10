@@ -15,3 +15,19 @@ export interface Treino {
   subtitulo: string
   exercicios: Exercicio[]
 }
+
+export type Aluno = 'karla' | 'vinicius'
+
+export interface EstadoAluno {
+  ultimo: { treinoId: string; feitoEm: string } | null
+  cargas: Record<string, Record<string, number>>
+  porExercicio: Record<string, number>
+}
+
+export interface SessaoPayload {
+  aluno: Aluno
+  treinoId: string
+  titulo: string
+  clienteId: string
+  cargas: { exercicio: string; cargaKg: number }[]
+}

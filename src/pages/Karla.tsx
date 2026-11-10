@@ -1,4 +1,4 @@
-import TreinoCard from '../components/TreinoCard'
+import PaginaTreino from '../components/PaginaTreino'
 import { treinos } from '../data/karla/treinos'
 
 export default function Karla() {
@@ -31,11 +31,7 @@ export default function Karla() {
         <strong>Semana 09–15/11 = deload</strong> — faça metade das séries com 20–30% menos carga. A Fase 1 começa em 16/11.
       </div>
 
-      <main className="content">
-        {treinos.map((treino) => (
-          <TreinoCard key={treino.id} treino={treino} />
-        ))}
-      </main>
+      <PaginaTreino aluno="karla" treinos={treinos} />
 
       <footer>
         Ficha de Treino — <span>Karla Terra</span> · Plano de 6 meses · Fase 1 de 5 · 16/11 → 20/12/2026
