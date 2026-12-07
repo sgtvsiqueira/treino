@@ -91,3 +91,4 @@ Margem de ±1 série. **Se estiver em déficit calórico** (seção 7), use o in
 
 ## 9. Registro da automação
 (As rotinas acrescentam uma linha aqui a cada bloco montado.)
+- Bloco 2 montado automaticamente em 07/12/2026: `Treinos/Vinicius/treino-14-12-2026.md`

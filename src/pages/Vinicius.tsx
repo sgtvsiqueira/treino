@@ -13,22 +13,24 @@ export default function Vinicius() {
           <div className="student-row">
             <div className="student-name">Vinicius Siqueira</div>
             <div className="sep">·</div>
-            <div className="header-meta">Bloco 1 · Base · 09/11 → 06/12/2026</div>
+            <div className="header-meta">Bloco 2 · Especialização Costas + Braço · 14/12 → 10/01/2027</div>
             <div className="sep">·</div>
-            <div className="header-meta">Deload: 07–13/12 · Carnaval: 06/02</div>
+            <div className="header-meta">Deload em curso: 07–13/12 · Próximo deload: 11–17/01 · Carnaval: 06/02</div>
           </div>
           <div className="chips">
             <span className="chip">6 dias · Seg a Sáb</span>
-            <span className="chip hi">Push · Pull · Ombros + Braços (2x)</span>
+            <span className="chip hi">Foco: Costas + Braço</span>
+            <span className="chip">Peito e ombro em manutenção</span>
             <span className="chip">A · B · C · D · E · F</span>
           </div>
         </div>
       </header>
 
       <div className="legend-bar">
-        <strong>Semana 1 = calibração</strong> — escolha cargas que deixem 2 reps sobrando e anote tudo.<br />
-        <strong>Compostos: pirâmide curta</strong> (ex.: 10-8-6) — suba a carga a cada série, todas a 1–2 reps da falha. Âncoras: Supino Reto, Barra Fixa, Remada Curvada, Militar.<br />
-        <strong>Isolados: mesma carga</strong> nas séries, dentro da faixa; fechou o topo da faixa em todas, suba a carga.
+        <strong>Deload 07–13/12</strong> — use estes treinos com metade das séries e 20–30% menos carga, nada até a falha. O bloco começa em 14/12.<br />
+        <strong>Compostos: pirâmide 10-8-6</strong> — suba a carga a cada série, todas a 1–2 reps da falha. Âncoras: Supino Reto, Puxada Alta Pronada, Remada Curvada Linear, Militar.<br />
+        <strong>Isolados: mesma carga</strong> nas séries (10–15 reps); fechou o topo da faixa em todas, suba a carga. Rest-pause na última série da Rosca Scott (C) e do Tríceps Pulley (D).<br />
+        <strong>Sem. 3–4 (a partir de 28/12):</strong> +1 série nos exercícios marcados.
       </div>
 
       {treinos.length === 0 ? (
@@ -40,7 +42,7 @@ export default function Vinicius() {
       )}
 
       <footer>
-        Ficha de Treino — <span>Vinicius Siqueira</span> · Bloco 1 de 3 · até o Carnaval
+        Ficha de Treino — <span>Vinicius Siqueira</span> · Bloco 2 de 3 · até o Carnaval
       </footer>
     </>
   )

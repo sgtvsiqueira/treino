@@ -16,6 +16,8 @@ export const gifs = {
   closeGripLatPulldown: `${B}/2021/06/Close-Grip-Lat-Pulldown.gif`,
   leverTBarRow: `${B}/2021/02/Lever-T-bar-Row.gif`,
   tBarRow: `${B}/2021/04/t-bar-rows.gif`,
+  ropeStraightArmPulldown: `${B}/2021/06/Rope-Straight-Arm-Pulldown.gif`,
+  reverseLatPulldown: `${B}/2021/04/Reverse-Lat-Pulldown.gif`,
 
   // Ombros e trapézio
   dumbbellLateralRaiseOnly: `${B}/2021/02/Dumbbell-Lateral-Raise.gif`,
@@ -32,4 +34,6 @@ export const gifs = {
   ropePushdown: `${B}/2021/06/Rope-Pushdown.gif`,
   dumbbellCurl: `${B}/2021/02/Dumbbell-Curl.gif`,
   closeGripBenchPress: `${B}/2021/02/Close-Grip-Bench-Press.gif`,
+  oneArmCableCurl: `${B}/2021/02/One-Arm-Cable-Curl.gif`,
+  seatedDumbbellTricepsExtension: `${B}/2021/06/Seated-Dumbbell-Triceps-Extension.gif`,
 }
