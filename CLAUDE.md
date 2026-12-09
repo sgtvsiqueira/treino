@@ -26,10 +26,6 @@ Lembrete do Testo (só /vinicius): faixa `LembreteDose` no topo, botão "Tomei"/
 Dias fixos seg e qui; dose até 1 dia antes/depois cobre o dia (`src/lib/proximaDose.ts`).
 WhatsApp: `scripts/lembrete-testo.mts` no crontab da VPS às 08:00 e 19:00 (Manaus = 09:00 e 20:00 Brasília), só envia se pendente. Log em `~/logs/lembrete-testo.log`.
 
-Lembrete do Testo (só /vinicius): faixa `LembreteDose` no topo, botão "Tomei"/"foi ontem" grava em `doses` via `api/dose.ts`.
-Dias fixos seg e qui; dose até 1 dia antes/depois cobre o dia (`src/lib/proximaDose.ts`).
-WhatsApp: `scripts/lembrete-testo.mts` no crontab da VPS às 08:00 e 19:00 (Manaus = 09:00 e 20:00 Brasília), só envia se pendente. Log em `~/logs/lembrete-testo.log`.
-
 ```
 api/                          # Vercel Functions: estado.ts (GET), sessao.ts (POST), _db, _validar
 db/schema.sql                 # tabelas sessoes e cargas
