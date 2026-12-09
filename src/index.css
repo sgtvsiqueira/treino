@@ -353,19 +353,25 @@ footer span { color: var(--accent); }
 /* LEMBRETE DE DOSE */
 .dose {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 20px; font-size: 13px;
+  padding: 12px 20px; font-size: 13px; border-bottom: 3px solid rgba(0, 0, 0, 0.25);
 }
-.dose-ok { background: var(--bg-alt); color: var(--ink-mid); }
-.dose-alerta { background: var(--accent); color: var(--green-deep); }
-.dose-texto { display: flex; flex-direction: column; gap: 2px; }
-.dose-texto span { font-size: 12px; opacity: 0.8; }
-.dose-erro { color: #9a2a00; opacity: 1 !important; }
+.dose-ok { background: #1c2a6e; color: #fff; }
+.dose-alerta { background: #e8562a; color: #fff; }
+.dose-texto { display: flex; flex-direction: column; gap: 3px; }
+.dose-texto strong {
+  font-family: 'Archivo Black', sans-serif; font-weight: 400;
+  font-size: 15px; letter-spacing: 0.2px; line-height: 1.2;
+}
+.dose-ok .dose-texto strong { color: #ffc93c; }
+.dose-texto span { font-size: 12px; opacity: 0.85; }
+.dose-erro { color: #fff3b0; opacity: 1 !important; font-weight: 600; }
 .dose-acoes { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .dose-btn {
-  height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
-  background: var(--green-deep); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+  height: 42px; padding: 0 20px; border: 0; border-radius: 10px;
+  font-family: 'Archivo Black', sans-serif; font-size: 14px; cursor: pointer;
+  background: #ffc93c; color: #1c2a6e;
 }
-.dose-ok .dose-btn { background: var(--green-main); }
+.dose-alerta .dose-btn { background: #fff; color: #c03d14; }
 .dose-btn:disabled, .dose-link:disabled { opacity: 0.6; cursor: progress; }
 .dose-link {
   background: none; border: 0; color: inherit; text-decoration: underline; font-size: 12px; cursor: pointer;
