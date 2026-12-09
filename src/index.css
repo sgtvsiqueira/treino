@@ -349,3 +349,24 @@ footer span { color: var(--accent); }
   opacity: 0.7;
   padding: 48px 16px;
 }
+
+/* LEMBRETE DE DOSE */
+.dose {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 20px; font-size: 13px;
+}
+.dose-ok { background: var(--bg-alt); color: var(--ink-mid); }
+.dose-alerta { background: var(--accent); color: var(--green-deep); }
+.dose-texto { display: flex; flex-direction: column; gap: 2px; }
+.dose-texto span { font-size: 12px; opacity: 0.8; }
+.dose-erro { color: #9a2a00; opacity: 1 !important; }
+.dose-acoes { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.dose-btn {
+  height: 40px; padding: 0 18px; border: 0; border-radius: 10px;
+  background: var(--green-deep); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.dose-ok .dose-btn { background: var(--green-main); }
+.dose-btn:disabled, .dose-link:disabled { opacity: 0.6; cursor: progress; }
+.dose-link {
+  background: none; border: 0; color: inherit; text-decoration: underline; font-size: 12px; cursor: pointer;
+}

@@ -18,3 +18,12 @@ CREATE TABLE IF NOT EXISTS cargas (
 
 CREATE INDEX IF NOT EXISTS sessoes_aluno_feito_idx ON sessoes (aluno, feito_em DESC);
 CREATE INDEX IF NOT EXISTS cargas_exercicio_idx ON cargas (exercicio);
+
+-- Lembrete de remédio (Testo do Vinicius). Uma linha por dia em que a dose foi tomada.
+CREATE TABLE IF NOT EXISTS doses (
+  aluno      text NOT NULL CHECK (aluno IN ('karla','vinicius')),
+  remedio    text NOT NULL CHECK (remedio IN ('testo')),
+  tomado_em  date NOT NULL,
+  criado_em  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (aluno, remedio, tomado_em)
+);

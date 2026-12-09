@@ -27,3 +27,19 @@ export const postarSessao = async (p: SessaoPayload): Promise<{ feitoEm: string 
   if (!r.ok) throw new Error(`sessao ${r.status}`)
   return (await r.json()) as { feitoEm: string }
 }
+
+export const buscarDose = async (): Promise<{ ultima: string | null }> => {
+  const r = await comTempoLimite('/api/dose')
+  if (!r.ok) throw new Error(`dose ${r.status}`)
+  return (await r.json()) as { ultima: string | null }
+}
+
+export const marcarDose = async (quando: 'hoje' | 'ontem'): Promise<{ ultima: string | null }> => {
+  const r = await comTempoLimite('/api/dose', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ quando }),
+  })
+  if (!r.ok) throw new Error(`dose ${r.status}`)
+  return (await r.json()) as { ultima: string | null }
+}

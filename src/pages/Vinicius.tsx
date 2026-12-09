@@ -1,3 +1,4 @@
+import LembreteDose from '../components/LembreteDose'
 import PaginaTreino from '../components/PaginaTreino'
 import { treinos } from '../data/vinicius/treinos'
 
@@ -25,6 +26,8 @@ export default function Vinicius() {
           </div>
         </div>
       </header>
+
+      <LembreteDose />
 
       <div className="legend-bar">
         <strong>Deload 07–13/12</strong> — use estes treinos com metade das séries e 20–30% menos carga, nada até a falha. O bloco começa em 14/12.<br />
